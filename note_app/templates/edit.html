@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--  make mobile browsers scale properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note Web App</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Task</h1>
+
+    <form method="post" action="{% url 'edit_task' note.id%}">
+      {% csrf_token %}
+      <input type="text" name="task" value="{{note.tasks}}"/>
+      <input type="submit" value="Edit"/>
+    </form>
+
+   
+  </div>
+   
+</body>
+</html> 

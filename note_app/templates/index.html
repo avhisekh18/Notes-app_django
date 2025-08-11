@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--  make mobile browsers scale properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note Web App</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Note Web App</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="task" placeholder="Enter your task here" value=""/>
+      <input type="submit" value="Add"/>
+    </form>
+    {% if messages %}
+    {% for message in messages %}
+    <h4>{{message}}</h4>
+    {% endfor %}
+    {% endif %}
+
+    <h1>-------------------</h1>
+    <ol>
+      {% for note in notes %}
+      <li>
+        <span class="task">{{ note.task }}</span>
+        <div class="actions">
+          <a href="{% url 'edit_task' note.id%}">Edit</a>
+          <a href="{% url 'delete_task' note.id%}">Delete</a>
+        </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+</body>
+</html> 
